@@ -165,7 +165,7 @@ p { margin: 0 0 1em; }
 }
 
 /* ---------------- Hero ---------------- */
-.hero { position: relative; min-height: 94svh; display: flex; align-items: flex-end; padding: calc(var(--header-h) + 2rem) 0 2.2rem; overflow: hidden; }
+.hero { position: relative; min-height: 94vh; min-height: 94svh; display: flex; align-items: flex-end; padding: calc(var(--header-h) + 2rem) 0 2.2rem; overflow: hidden; }
 @media (max-width: 760px) {
   .hero { padding-bottom: 6.4rem; }
   body { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
@@ -269,7 +269,7 @@ p { margin: 0 0 1em; }
 .card-badges { position: absolute; top: .7rem; inset-inline-start: .7rem; display: flex; gap: .4rem; }
 .badge {
   font-size: .72rem; font-weight: 800; padding: .3rem .7rem; border-radius: 999px;
-  background: var(--navy); color: #fff; letter-spacing: .2px; backdrop-filter: blur(6px);
+  background: var(--navy); color: #fff; letter-spacing: .2px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
 .badge.gold { background: linear-gradient(135deg, var(--gold), #b98f35); color: #1a1204; }
 .badge.ghost { background: rgba(255,255,255,.9); color: var(--navy); }
@@ -278,13 +278,13 @@ p { margin: 0 0 1em; }
 .card-code {
   position: absolute; bottom: .7rem; inset-inline-end: .7rem;
   background: rgba(13,27,42,.92); color: #fff; padding: .42rem .85rem; border-radius: 12px;
-  font-weight: 800; font-size: .92rem; font-family: var(--ff-display); backdrop-filter: blur(6px);
+  font-weight: 800; font-size: .92rem; font-family: var(--ff-display); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   border: 1px solid rgba(200,162,74,.45);
 }
 .card-price {
   position: absolute; bottom: .7rem; inset-inline-end: .7rem;
   background: rgba(13,27,42,.9); color: #fff; padding: .42rem .85rem; border-radius: 12px;
-  font-weight: 800; font-size: .95rem; font-family: var(--ff-display); backdrop-filter: blur(6px);
+  font-weight: 800; font-size: .95rem; font-family: var(--ff-display); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
 .card-price small { font-weight: 500; font-size: .7rem; opacity: .8; }
 .card-body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; flex: 1; }
@@ -349,7 +349,7 @@ p { margin: 0 0 1em; }
 .about-media img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/3.2; }
 .about-badge {
   position: absolute; bottom: 1rem; inset-inline-start: 1rem; background: rgba(13,27,42,.9);
-  color: #fff; border-radius: 16px; padding: .7rem 1rem; backdrop-filter: blur(8px); text-align: center;
+  color: #fff; border-radius: 16px; padding: .7rem 1rem; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-align: center;
 }
 .about-badge strong { display: block; font-family: var(--ff-display); font-size: 1.5rem; color: var(--gold-2); line-height: 1.1; }
 .about-badge span { font-size: .72rem; opacity: .85; }
@@ -410,13 +410,13 @@ body.hide-fab .wa-float { opacity: 0; transform: translateY(14px) scale(.85); po
 /* ---------------- Lead gate ---------------- */
 .lead-gate {
   position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 1rem;
-  background: rgba(9,18,29,.72); backdrop-filter: blur(9px);
+  background: rgba(9,18,29,.72); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
   animation: fadeIn .3s both;
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 .lead-card {
   width: min(520px, 100%); background: #fff; border-radius: 24px; padding: 1.5rem 1.4rem 1.3rem;
-  box-shadow: 0 30px 80px rgba(0,0,0,.4); max-height: calc(100svh - 2rem); overflow-y: auto;
+  box-shadow: 0 30px 80px rgba(0,0,0,.4); max-height: calc(100vh - 2rem); max-height: calc(100svh - 2rem); overflow-y: auto;
   animation: popIn .45s cubic-bezier(.2,.9,.25,1.05) both;
 }
 @keyframes popIn { from { opacity: 0; transform: translateY(28px) scale(.97); } to { opacity: 1; transform: none; } }
@@ -453,15 +453,15 @@ body.hide-fab .wa-float { opacity: 0; transform: translateY(14px) scale(.85); po
 
 /* ---------------- Detail sheet ---------------- */
 .detail { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: flex-end; justify-content: center; }
-.detail-backdrop { position: absolute; inset: 0; background: rgba(9,18,29,.6); backdrop-filter: blur(4px); animation: fadeIn .25s both; }
+.detail-backdrop { position: absolute; inset: 0; background: rgba(9,18,29,.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: fadeIn .25s both; }
 .detail-sheet {
   position: relative; width: min(760px, 100%); background: #fff; border-radius: 24px 24px 0 0;
-  max-height: 94svh; overflow-y: auto; animation: sheetUp .4s cubic-bezier(.2,.9,.25,1) both;
+  max-height: 94vh; max-height: 94svh; overflow-y: auto; animation: sheetUp .4s cubic-bezier(.2,.9,.25,1) both;
   box-shadow: 0 -20px 60px rgba(0,0,0,.3);
 }
 @media (min-width: 760px) {
   .detail { align-items: center; padding: 1.5rem; }
-  .detail-sheet { border-radius: 24px; max-height: 90svh; }
+  .detail-sheet { border-radius: 24px; max-height: 90vh; max-height: 90svh; }
 }
 @keyframes sheetUp { from { transform: translateY(60px); opacity: .6; } to { transform: none; opacity: 1; } }
 .detail-close {
@@ -501,12 +501,14 @@ body.hide-fab .wa-float { opacity: 0; transform: translateY(14px) scale(.85); po
 
 /* ---------------- Toast ---------------- */
 .toast {
-  position: fixed; top: calc(var(--header-h) + .6rem); inset-inline: 0; margin-inline: auto; width: fit-content; max-width: 90vw;
-  background: var(--navy); color: #fff; padding: .7rem 1.2rem; border-radius: 999px; font-size: .88rem;
-  opacity: 0; transform: translateY(14px); transition: opacity .3s, transform .3s; pointer-events: none; z-index: 1500;
+  position: fixed; top: calc(var(--header-h) + .6rem); left: 50%; right: auto; transform: translate(-50%, -12px);
+  width: max-content; max-width: min(88vw, 30rem);
+  background: var(--navy); color: #fff; padding: .6rem 1rem; border-radius: 14px;
+  font-size: .84rem; line-height: 1.55;
+  opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; z-index: 1500;
   box-shadow: var(--shadow-lg); text-align: center;
 }
-.toast.show { opacity: 1; transform: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 .toast.ok { background: var(--ok); }
 .toast.err { background: var(--danger); }
 
@@ -581,6 +583,13 @@ body.hide-fab .wa-float { opacity: 0; transform: translateY(14px) scale(.85); po
 }
 .footer-social a:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
 .footer-social svg { width: 18px; height: 18px; }
+
+/* زر «افتح الموقع على الخريطة» — بيختفي خالص لو الوحدة ملهاش لينك صحيح */
+#dMapsBtn[hidden] { display: none !important; }
+
+/* iOS Safari: stop zoom-on-focus and text inflation */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 900px) { input, select, textarea { font-size: 16px !important; } }
 
 </style>
 </head>
@@ -798,7 +807,7 @@ window.CONFIG = {
 
   // رابط الـ Apps Script Web App (بيكتب منه الأدمن ونموذج العملاء)
   // مثال: https://script.google.com/macros/s/AKfy..../exec
-  apiUrl: '',
+  apiUrl: 'https://script.google.com/macros/s/AKfycbybPpi_UyO-iFz__6oH24el85VoN2VgBlDIagHW1Uan9ajpHenCg9UbbgpEc4taSfYAYg/exec',
 
   // ملاحظة: كلمة سر الإدارة مش موجودة هنا. بتتحدد أول مرة من صفحة admin.html
   // وبتتحفظ كـ hash (في Apps Script لو الـ apiUrl متوصل، أو على المتصفح في وضع التجربة).
