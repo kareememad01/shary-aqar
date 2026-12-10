@@ -503,12 +503,14 @@ body.hide-fab .wa-float { opacity: 0; transform: translateY(14px) scale(.85); po
 
 /* ---------------- Toast ---------------- */
 .toast {
-  position: fixed; top: calc(var(--header-h) + .6rem); inset-inline: 0; margin-inline: auto; width: fit-content; max-width: 90vw;
-  background: var(--navy); color: #fff; padding: .7rem 1.2rem; border-radius: 999px; font-size: .88rem;
-  opacity: 0; transform: translateY(14px); transition: opacity .3s, transform .3s; pointer-events: none; z-index: 1500;
+  position: fixed; top: calc(var(--header-h) + .6rem); inset-inline-start: 50%; transform: translate(-50%, -12px);
+  width: max-content; max-width: min(88vw, 30rem);
+  background: var(--navy); color: #fff; padding: .6rem 1rem; border-radius: 14px;
+  font-size: .84rem; line-height: 1.55;
+  opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; z-index: 1500;
   box-shadow: var(--shadow-lg); text-align: center;
 }
-.toast.show { opacity: 1; transform: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 .toast.ok { background: var(--ok); }
 .toast.err { background: var(--danger); }
 
@@ -583,6 +585,9 @@ body.hide-fab .wa-float { opacity: 0; transform: translateY(14px) scale(.85); po
 }
 .footer-social a:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
 .footer-social svg { width: 18px; height: 18px; }
+
+/* زر «افتح الموقع على الخريطة» — بيختفي خالص لو الوحدة ملهاش لينك صحيح */
+#dMapsBtn[hidden] { display: none !important; }
 
 </style>
 </head>
@@ -1002,6 +1007,10 @@ body.hide-fab .wa-float { opacity: 0; transform: translateY(14px) scale(.85); po
           <svg viewBox="0 0 24 24" class="ico"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
           ابعت كود الشقة على واتساب
         </a>
+        <a class="btn btn-outline btn-block" id="dMapsBtn" href="#" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" class="ico"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          افتح الموقع على الخريطة
+        </a>
         <a class="btn btn-outline btn-block" id="dCall" href="#">
           <svg viewBox="0 0 24 24" class="ico"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
           اتصل بالمكتب
@@ -1106,6 +1115,7 @@ const HEADER_ALIASES = {
   address: ['العنوان التفصيلي', 'العنوان بالتفصيل', 'address'],
   lat: ['خط العرض', 'lat', 'latitude'],
   lng: ['خط الطول', 'lng', 'lon', 'longitude'],
+  mapsUrl: ['لينك الموقع', 'رابط الموقع', 'لينك الخريطة', 'رابط الخريطة', 'mapsurl', 'maps', 'map'],
   description: ['الوصف', 'description', 'تفاصيل'],
   images: ['الصور', 'images', 'صور'],
   phone: ['الموبايل', 'التليفون', 'phone', 'تليفون'],
@@ -1116,8 +1126,8 @@ const HEADER_ALIASES = {
 };
 
 const CANONICAL_ORDER = ['id', 'title', 'purpose', 'type', 'price', 'area', 'rooms', 'baths',
-  'floor', 'district', 'address', 'lat', 'lng', 'description', 'images', 'phone', 'whatsapp',
-  'status', 'featured', 'created'];
+  'floor', 'district', 'address', 'lat', 'lng', 'mapsUrl', 'description', 'images', 'phone',
+  'whatsapp', 'status', 'featured', 'created'];
 
 function mapHeaders(headerRow) {
   const clean = headerRow.map(h => String(h || '').trim().toLowerCase());
@@ -1145,6 +1155,23 @@ function splitImages(v) {
   return String(v).split(/[\n,|]+/).map(s => s.trim()).filter(Boolean);
 }
 
+/* لينك خرائط جوجل: بنقبله بس لو لينك خرائط فعلاً، غير كده بيرجع فاضي
+   عشان الزائر مايشوفش زر ميت */
+function safeMapsUrl(v) {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return '';
+  let u;
+  try { u = new URL(s); } catch (e) { return ''; }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+  const host = u.hostname.toLowerCase().replace(/^www\./, '');
+  const mapsHosts = /^(maps\.app\.goo\.gl|goo\.gl|maps\.google\.[a-z.]+|google\.[a-z.]+|maps\.google\.com)$/;
+  if (!mapsHosts.test(host)) return '';
+  const isShort = host === 'maps.app.goo.gl' || host === 'goo.gl' || host.indexOf('maps.google.') === 0;
+  const hasMapsPath = /^\/maps(\/|$|\?)/.test(u.pathname + (u.search ? '' : '')) || u.pathname.indexOf('/maps') === 0;
+  if (!isShort && !hasMapsPath) return '';
+  return u.href;
+}
+
 function normalizeFlat(raw) {
   const f = {
     id: String(raw.id || '').trim(),
@@ -1160,6 +1187,7 @@ function normalizeFlat(raw) {
     address: String(raw.address || '').trim(),
     lat: toNumber(raw.lat),
     lng: toNumber(raw.lng),
+    mapsUrl: safeMapsUrl(raw.mapsUrl),
     description: String(raw.description || '').trim(),
     images: Array.isArray(raw.images) ? raw.images : splitImages(raw.images),
     phone: String(raw.phone || '').trim(),
@@ -1273,6 +1301,7 @@ window.DEMO_FLATS = [
     address: 'الحي الأول، الشيخ زايد، الجيزة',
     lat: 30.0120,
     lng: 30.9720,
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=30.0120,30.9720',
     description: 'شقة 165 متر في كمبوند سكني هادي، تشطيب سوبر لوكس، مطبخ أمريكي، ريسيبشن 45 متر، 3 غرف نوم منهم ماستر بحمام خاص. الكمبوند فيه أمن 24 ساعة وجراج ومساحات خضرا. قريبة من مول وأكاديمية الشيخ زايد.',
     images: ['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=900&q=70&auto=format', 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&q=70&auto=format', 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900&q=70&auto=format'],
     phone: '',
@@ -1295,6 +1324,7 @@ window.DEMO_FLATS = [
     address: 'شارع جامعة الدول العربية، المهندسين، الجيزة',
     lat: 30.0561,
     lng: 31.2000,
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=30.0561,31.2000',
     description: 'شقة مفروشة بالكامل للإيجار السنوي، 120 متر، 2 غرفة نوم، ريسيبشن كبير، مطبخ مجهز بالكامل، تكييفات. الدور الخامس بأسانسير، على بعد دقايق من مترو جامعة الدول العربية.',
     images: ['https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=900&q=70&auto=format', 'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900&q=70&auto=format'],
     phone: '',
@@ -1317,6 +1347,7 @@ window.DEMO_FLATS = [
     address: 'الحي المتميز، 6 أكتوبر، الجيزة',
     lat: 29.9695,
     lng: 30.9445,
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=29.9695,30.9445',
     description: 'فيلا مستقلة على مساحة 320 متر مباني + حديقة 120 متر، 5 غرف نوم، 4 حمام، ريسيبشن 70 متر، مطبخ كبير، غرفة خدم. تشطيب حديث ومسبح صغير في الحديقة. موقع متميز وقريب من المدارس الدولية.',
     images: ['https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?w=900&q=70&auto=format', 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=70&auto=format', 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=70&auto=format'],
     phone: '',
@@ -1902,6 +1933,12 @@ function waLink(flat) {
     $('#dSpecs').innerHTML = specs.map(s => `<li><b>${escapeHtml(String(s[0]))}</b><span>${s[1]}</span></li>`).join('');
 
     $('#dWa').href = waLink(f);
+    const mapsHref = safeMapsUrl(f.mapsUrl);
+    const mapsBtn = $('#dMapsBtn');
+    if (mapsBtn) {
+      if (mapsHref) { mapsBtn.href = mapsHref; mapsBtn.hidden = false; }
+      else { mapsBtn.hidden = true; mapsBtn.removeAttribute('href'); }
+    }
     $('#dCall').href = 'tel:' + String(f.phone || C.phone || '').replace(/\s/g, '');
 
     const box = $('#detail');
