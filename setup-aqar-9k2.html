@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>تركيب الباك إند — شاري عقار</title>
+<style>
+  :root { --navy:#0d1b2a; --gold:#c9a227; --ink:#12212f; --muted:#5b6b7b; --line:#e3e8ee; --bg:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family: "Tajawal","Cairo",-apple-system,"Segoe UI",Tahoma,sans-serif; }
+  header { background:var(--navy); color:#fff; padding:18px 16px; }
+  header h1 { margin:0; font-size:1.05rem; font-weight:800; }
+  header p { margin:6px 0 0; font-size:.8rem; color:#c8d3de; line-height:1.6; }
+  main { padding:16px; max-width:760px; margin:0 auto; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:14px; }
+  h2 { font-size:.95rem; margin:0 0 10px; }
+  ol { margin:0; padding-inline-start:20px; }
+  ol li { font-size:.88rem; line-height:1.9; margin-bottom:4px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+         min-height:58px; border:0; border-radius:14px; background:var(--gold); color:#1b1400;
+         font-family:inherit; font-size:1.02rem; font-weight:800; cursor:pointer; }
+  .btn:active { transform:scale(.995); }
+  .btn.done { background:#12805c; color:#fff; }
+  textarea { width:100%; height:220px; margin-top:14px; padding:12px; border-radius:12px;
+             border:1px solid var(--line); background:#0d1b2a; color:#e8eef4; font-size:.72rem;
+             line-height:1.5; direction:ltr; text-align:left; resize:vertical;
+             font-family: ui-monospace,Menlo,Consolas,monospace; }
+  .hint { font-size:.76rem; color:var(--muted); margin:10px 0 0; line-height:1.7; }
+  .link { display:inline-block; margin-top:6px; font-size:.82rem; color:#0b5ed7; word-break:break-all; }
+</style>
+</head>
+<body>
+<header>
+  <h1>تركيب باك إند الموقع (مرة واحدة)</h1>
+  <p>الصفحة دي مؤقتة — بتلصق الكود في جوجل شيت وبس. بعد ما التوصيل يشتغل هتتشال.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>الخطوات</h2>
+    <ol>
+      <li>افتح الشيت: <a class="link" href="https://docs.google.com/spreadsheets/d/10FAprF3fmYVKr7KvUUYfWmJNOBiYj9H0sZmmHD3az0U/edit" target="_blank" rel="noopener">شيت شاري عقار</a></li>
+      <li>من قائمة <b>الإضافات</b> ← <b>برمجة التطبيقات</b>.</li>
+      <li>في المحرّر: امسح أي كود موجود (اختر الكل ثم Delete) والصق الكود اللي تحت.</li>
+      <li>احفظ: <b>Ctrl + S</b> (أو أيقونة الحفظ).</li>
+      <li><b>Deploy</b> ← <b>New deployment</b> ← النوع <b>Web app</b> ← Execute as: <b>Me</b> ← Who has access: <b>Anyone</b> ← <b>Deploy</b>.</li>
+      <li>لو ظهرت <b>Authorize access</b>: اختار حسابك ← <b>Advanced</b> ← <b>Go to (unsafe)</b> ← <b>Allow</b>.</li>
+      <li>انسخ لينك الـ <b>Web app</b> اللي آخره <b>/exec</b> وابعته للمكتب.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>١) انسخ الكود</h2>
+    <button class="btn" id="copyBtn" type="button">
+      <svg viewBox="0 0 24 24" style="width:22px;height:22px"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span id="copyLabel">انسخ الكود</span>
+    </button>
+    <p class="hint">دوس الزرار، وبعدها روح للمحرّر واعمل لصق (Ctrl + V). لو الزرار مش بيشتغل على تليفونك، اضغط جوه المستطيل تحت واختار الكل ثم نسخ.</p>
+    <textarea id="codeBox" readonly spellcheck="false" aria-label="كود الباك إند">/**
+ * =========================================================
+ *  Google Apps Script — باك إند موقع العقارات
+ * =========================================================
+ *  بيشتغل كـ Web App: بيقرأ ويكتب في Google Sheet
+ *  ويرفع الصور في فولدر على Google Drive.
+ *
+ *  خطوات التشغيل:
+ *  1) افتح الشيت ← Extensions ← Apps Script.
+ *  2) امسح الكود اللي موجود والصق الكود ده كله.
+ *  3) من Project Settings ← Script properties ضيف:
+ *        ADMIN_PASSWORD = كلمة السر اللي تختارها
+ *        (اختياري) SHEET_ID = معرف الشيت لو السكريبت مستقل مش متبوع للشيت
+ *        (اختياري) FOLDER_ID = معرف فولدر الدرايف للصور
+ *  4) شغّل الدالة setup() مرة واحدة ووافق على الصلاحيات.
+ *  5) Deploy ← New deployment ← Web app
+ *        Execute as: Me
+ *        Who has access: Anyone
+ *     وانسخ رابط الـ /exec وحطه في assets/js/config.js ← apiUrl
+ * =========================================================
+ */
+
+/* رقم شيت المكتب — لو الشيت اتمسح أو اتعمل واحد جديد، غيّر الرقم ده بس */
+var SHEET_ID = &#x27;10FAprF3fmYVKr7KvUUYfWmJNOBiYj9H0sZmmHD3az0U&#x27;;
+
+var SHEET_FLATS = &#x27;العقارات&#x27;;
+var SHEET_LEADS = &#x27;العملاء&#x27;;
+var FOLDER_NAME = &#x27;صور العقارات&#x27;;
+var TOKEN_TTL_MINUTES = 300;
+
+var FLAT_HEADERS = [
+  &#x27;معرف&#x27;, &#x27;العنوان&#x27;, &#x27;الغرض&#x27;, &#x27;النوع&#x27;, &#x27;السعر&#x27;, &#x27;المساحة&#x27;, &#x27;غرف&#x27;, &#x27;حمامات&#x27;, &#x27;الدور&#x27;,
+  &#x27;المنطقة&#x27;, &#x27;العنوان التفصيلي&#x27;, &#x27;خط العرض&#x27;, &#x27;خط الطول&#x27;, &#x27;لينك الموقع&#x27;, &#x27;الوصف&#x27;, &#x27;الصور&#x27;,
+  &#x27;الموبايل&#x27;, &#x27;واتساب&#x27;, &#x27;الحالة&#x27;, &#x27;مميز&#x27;, &#x27;التاريخ&#x27;
+];
+
+var LEAD_HEADERS = [
+  &#x27;التاريخ&#x27;, &#x27;الاسم&#x27;, &#x27;الموبايل&#x27;, &#x27;بيدور على&#x27;, &#x27;المنطقة&#x27;, &#x27;الميزانية&#x27;, &#x27;المصدر&#x27;
+];
+
+/* =========================================================
+   إعداد أول مرة
+   ========================================================= */
+function setup() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error(&#x27;شغّل setup من داخل الشيت (Extensions ← Apps Script)&#x27;);
+
+  var flats = ss.getSheetByName(SHEET_FLATS) || ss.insertSheet(SHEET_FLATS);
+  if (flats.getLastRow() === 0) {
+    flats.getRange(1, 1, 1, FLAT_HEADERS.length).setValues([FLAT_HEADERS]);
+    flats.setFrozenRows(1);
+    flats.getRange(1, 1, 1, FLAT_HEADERS.length)
+      .setBackground(&#x27;#0d1b2a&#x27;).setFontColor(&#x27;#ffffff&#x27;).setFontWeight(&#x27;bold&#x27;);
+    flats.setColumnWidth(2, 260).setColumnWidth(14, 240).setColumnWidth(15, 320).setColumnWidth(16, 260);
+  }
+
+  var leads = ss.getSheetByName(SHEET_LEADS) || ss.insertSheet(SHEET_LEADS);
+  if (leads.getLastRow() === 0) {
+    leads.getRange(1, 1, 1, LEAD_HEADERS.length).setValues([LEAD_HEADERS]);
+    leads.setFrozenRows(1);
+    leads.getRange(1, 1, 1, LEAD_HEADERS.length)
+      .setBackground(&#x27;#0d1b2a&#x27;).setFontColor(&#x27;#ffffff&#x27;).setFontWeight(&#x27;bold&#x27;);
+  }
+
+  var props = PropertiesService.getScriptProperties();
+  // أول تشغيل: مفيش كلمة سر لسه — بتتحدد من صفحة الإدارة
+  if (props.getProperty(&#x27;ADMIN_PASSWORD&#x27;) &amp;&amp; !props.getProperty(&#x27;ADMIN_PASSWORD_HASH&#x27;)) {
+    setPasswordHash_(props.getProperty(&#x27;ADMIN_PASSWORD&#x27;));   // ترحيل نسخة قديمة
+    props.deleteProperty(&#x27;ADMIN_PASSWORD&#x27;);
+  }
+  if (!props.getProperty(&#x27;FOLDER_ID&#x27;)) {
+    var folder = getOrCreateFolder();
+    props.setProperty(&#x27;FOLDER_ID&#x27;, folder.getId());
+  }
+  return &#x27;تم الإعداد ✓&#x27;;
+}
+
+function getOrCreateFolder() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty(&#x27;FOLDER_ID&#x27;);
+  if (id) {
+    try { return DriveApp.getFolderById(id); } catch (e) {}
+  }
+  var it = DriveApp.getFoldersByName(FOLDER_NAME);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER_NAME);
+}
+
+function getSS() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ss) return ss;
+  var id = PropertiesService.getScriptProperties().getProperty(&#x27;SHEET_ID&#x27;) || SHEET_ID;
+  if (!id) throw new Error(&#x27;محتاج SHEET_ID في Script properties&#x27;);
+  return SpreadsheetApp.openById(id);
+}
+
+/* بتتأكد إن التبويبات والأعمدة موجودة — بتشتغل أول مرة لوحدها */
+function ensureSheets_() {
+  sheetOf(SHEET_FLATS, FLAT_HEADERS);
+  sheetOf(SHEET_LEADS, LEAD_HEADERS);
+}
+
+function sheetOf(name, headers) {
+  var ss = getSS();
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.getRange(1, 1, 1, headers.length).setValues([headers]);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+/* =========================================================
+   توكنات
+   ========================================================= */
+function issueToken() {
+  var t = Utilities.getUuid();
+  var cache = CacheService.getScriptCache();
+  cache.put(&#x27;tok_&#x27; + t, &#x27;1&#x27;, TOKEN_TTL_MINUTES * 60);
+  return t;
+}
+
+function checkToken(t) {
+  if (!t) return false;
+  return CacheService.getScriptCache().get(&#x27;tok_&#x27; + t) === &#x27;1&#x27;;
+}
+
+/* =========================================================
+   كلمة سر الإدارة (hash — مفيش باسورد مخزّن كنص)
+   ========================================================= */
+function sha256Hex_(text) {
+  var raw = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text, Utilities.Charset.UTF_8);
+  return raw.map(function (b) { return (&#x27;0&#x27; + (b &amp; 0xff).toString(16)).slice(-2); }).join(&#x27;&#x27;);
+}
+
+function isPasswordSet_() {
+  var props = PropertiesService.getScriptProperties();
+  return !!props.getProperty(&#x27;ADMIN_PASSWORD_HASH&#x27;);
+}
+
+function setPasswordHash_(password) {
+  var props = PropertiesService.getScriptProperties();
+  var salt = Utilities.getUuid().replace(/-/g, &#x27;&#x27;);
+  props.setProperty(&#x27;ADMIN_PASSWORD_SALT&#x27;, salt);
+  props.setProperty(&#x27;ADMIN_PASSWORD_HASH&#x27;, sha256Hex_(salt + &#x27;|&#x27; + password));
+  props.setProperty(&#x27;ADMIN_PASSWORD_SET_AT&#x27;, new Date().toISOString());
+}
+
+function checkPassword_(password) {
+  var props = PropertiesService.getScriptProperties();
+  var hash = props.getProperty(&#x27;ADMIN_PASSWORD_HASH&#x27;);
+  if (!hash) return false;
+  var salt = props.getProperty(&#x27;ADMIN_PASSWORD_SALT&#x27;) || &#x27;&#x27;;
+  return sha256Hex_(salt + &#x27;|&#x27; + String(password || &#x27;&#x27;)) === hash;
+}
+
+/* =========================================================
+   GET — قراءة عامة
+   ========================================================= */
+function doGet(e) {
+  var p = (e &amp;&amp; e.parameter) || {};
+  try {
+    ensureSheets_();
+    if (p.action === &#x27;flats&#x27;) {
+      return json({ ok: true, flats: readFlats(p.token) });
+    }
+    if (p.action === &#x27;authState&#x27;) return json({ ok: true, configured: isPasswordSet_() });
+    if (p.action === &#x27;ping&#x27;) return json({ ok: true, time: new Date().toISOString() });
+    return json({ ok: true, service: &#x27;aqar-api&#x27; });
+  } catch (err) {
+    return json({ ok: false, error: String(err) });
+  }
+}
+
+/* =========================================================
+   POST — كتابة
+   ========================================================= */
+function doPost(e) {
+  var body = {};
+  try {
+    if (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) body = JSON.parse(e.postData.contents);
+  } catch (err) {
+    body = (e &amp;&amp; e.parameter) || {};
+  }
+  var action = body.action;
+
+  try {
+    if (action === &#x27;authState&#x27;) return json({ ok: true, configured: isPasswordSet_() });
+
+    if (action === &#x27;login&#x27;) {
+      if (!isPasswordSet_()) return json({ ok: false, error: &#x27;first-run&#x27;, configured: false });
+      if (!checkPassword_(body.password)) {
+        return json({ ok: false, error: &#x27;كلمة السر غلط&#x27; });
+      }
+      return json({ ok: true, token: issueToken() });
+    }
+
+    /* أول مرة: تحديد كلمة السر بدون توكن (مسموح مرة واحدة بس)
+       بعد كده التغيير محتاج توكن جلسة */
+    if (action === &#x27;setPassword&#x27;) {
+      var first = !isPasswordSet_();
+      if (!first &amp;&amp; !checkToken(body.token)) {
+        return json({ ok: false, error: &#x27;الجلسة انتهت، سجّل دخول تاني&#x27; });
+      }
+      if (!first &amp;&amp; !checkPassword_(body.current)) {
+        return json({ ok: false, error: &#x27;كلمة السر الحالية غلط&#x27; });
+      }
+      var np = String(body.password || &#x27;&#x27;);
+      if (np.length &lt; 8) return json({ ok: false, error: &#x27;كلمة السر لازم 8 حروف على الأقل&#x27; });
+      setPasswordHash_(np);
+      return json({ ok: true, configured: true, token: issueToken() });
+    }
+
+    if (action === &#x27;lead&#x27;) {
+      var lead = body.lead || {};
+      if (!lead.name || !lead.phone) return json({ ok: false, error: &#x27;بيانات ناقصة&#x27; });
+      var ls = sheetOf(SHEET_LEADS, LEAD_HEADERS);
+      // لو الرقم مسجّل قبل كده: مفيش صف جديد، والزائر بيدخل على طول
+      if (findLeadRowByPhone_(ls, lead.phone) &gt; -1) {
+        return json({ ok: true, existing: true });
+      }
+      ls.appendRow([
+        new Date(), lead.name, &quot;&#x27;&quot; + String(lead.phone), lead.intent || &#x27;&#x27;,
+        lead.area || &#x27;&#x27;, lead.budget || &#x27;&#x27;, lead.source || &#x27;الموقع&#x27;
+      ]);
+      return json({ ok: true });
+    }
+
+    /* ---- من هنا كل حاجة محتاجة توكن ---- */
+    if (!checkToken(body.token)) return json({ ok: false, error: &#x27;الجلسة انتهت، سجّل دخول تاني&#x27; });
+
+    if (action === &#x27;seedDemo&#x27;) { ensureSheets_(); return json({ ok: true, result: seedDemo() }); }
+    if (action === &#x27;flats&#x27;) return json({ ok: true, flats: readFlats(body.token) });
+
+    if (action === &#x27;leads&#x27;) {
+      var sh = sheetOf(SHEET_LEADS, LEAD_HEADERS);
+      var values = sh.getDataRange().getValues();
+      var out = [];
+      for (var i = values.length - 1; i &gt;= 1; i--) {
+        var r = values[i];
+        if (!r[1]) continue;
+        out.push({
+          created: r[0] instanceof Date ? r[0].toISOString() : String(r[0]),
+          name: String(r[1]), phone: String(r[2]).replace(/^&#x27;/, &#x27;&#x27;),
+          intent: String(r[3]), area: String(r[4]), budget: String(r[5]), source: String(r[6])
+        });
+      }
+      return json({ ok: true, leads: out });
+    }
+
+    if (action === &#x27;saveFlat&#x27;) {
+      return json({ ok: true, flat: saveFlat(body.flat || {}) });
+    }
+
+    if (action === &#x27;deleteFlat&#x27;) {
+      deleteFlat(String(body.id || &#x27;&#x27;));
+      return json({ ok: true });
+    }
+
+    if (action === &#x27;uploadPhoto&#x27;) {
+      return json({ ok: true, url: uploadPhoto(body.dataUrl, body.name) });
+    }
+
+    return json({ ok: false, error: &#x27;action غير معروف: &#x27; + action });
+  } catch (err) {
+    return json({ ok: false, error: String(err &amp;&amp; err.message ? err.message : err) });
+  }
+}
+
+
+/* نورماليزيشن رقم الموبايل: 01012345678 / +201012345678 / 201012345678 كلهم نفس الرقم */
+function normPhone_(v) {
+  var d = String(v == null ? &#x27;&#x27; : v).replace(/[^\d]/g, &#x27;&#x27;);
+  // 01012345678 / +201012345678 / 201012345678 / 1012345678 كلهم نفس الرقم
+  return d.length &gt;= 10 ? d.slice(-10) : d;
+}
+
+function findLeadRowByPhone_(sheet, phone) {
+  var target = normPhone_(phone);
+  if (!target) return -1;
+  var values = sheet.getDataRange().getValues();
+  for (var i = 1; i &lt; values.length; i++) {
+    if (normPhone_(values[i][2]) === target) return i + 1;
+  }
+  return -1;
+}
+
+function json(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/* =========================================================
+   العقارات: قراءة/كتابة
+   ========================================================= */
+function readFlats(token) {
+  var sh = sheetOf(SHEET_FLATS, FLAT_HEADERS);
+  var values = sh.getDataRange().getValues();
+  var out = [];
+  for (var i = 1; i &lt; values.length; i++) {
+    var r = values[i];
+    if (!r[1] &amp;&amp; !r[4]) continue;
+    var flat = {
+      id: String(r[0] || (&#x27;A-&#x27; + i)),
+      title: String(r[1] || &#x27;&#x27;),
+      purpose: String(r[2] || &#x27;بيع&#x27;),
+      type: String(r[3] || &#x27;شقة&#x27;),
+      price: Number(r[4]) || 0,
+      area: Number(r[5]) || 0,
+      rooms: Number(r[6]) || 0,
+      baths: Number(r[7]) || 0,
+      floor: Number(r[8]) || 0,
+      district: String(r[9] || &#x27;&#x27;),
+      address: String(r[10] || &#x27;&#x27;),
+      lat: Number(r[11]) || 0,
+      lng: Number(r[12]) || 0,
+      mapsUrl: String(r[13] || &#x27;&#x27;).trim(),
+      description: String(r[14] || &#x27;&#x27;),
+      images: String(r[15] || &#x27;&#x27;).split(/[\n,|]+/).map(function (s) { return s.trim(); }).filter(String),
+      phone: String(r[16] || &#x27;&#x27;),
+      whatsapp: String(r[17] || &#x27;&#x27;),
+      status: String(r[18] || &#x27;متاح&#x27;),
+      featured: String(r[19] || &#x27;&#x27;) === &#x27;نعم&#x27; || r[19] === true,
+      created: r[20] instanceof Date ? Utilities.formatDate(r[20], &#x27;Africa/Cairo&#x27;, &#x27;yyyy-MM-dd&#x27;) : String(r[20] || &#x27;&#x27;)
+    };
+    if (!token &amp;&amp; flat.status === &#x27;مخفي&#x27;) continue;
+    out.push(flat);
+  }
+  return out;
+}
+
+function saveFlat(f) {
+  var sh = sheetOf(SHEET_FLATS, FLAT_HEADERS);
+  var values = sh.getDataRange().getValues();
+  var rowIdx = -1;
+  for (var i = 1; i &lt; values.length; i++) {
+    if (String(values[i][0]) === String(f.id)) { rowIdx = i + 1; break; }
+  }
+  if (!f.id) f.id = &#x27;A-&#x27; + Date.now().toString(36).toUpperCase();
+  if (rowIdx === -1) f.created = f.created || Utilities.formatDate(new Date(), &#x27;Africa/Cairo&#x27;, &#x27;yyyy-MM-dd&#x27;);
+
+  var row = [
+    f.id, f.title || &#x27;&#x27;, f.purpose || &#x27;بيع&#x27;, f.type || &#x27;شقة&#x27;, Number(f.price) || 0,
+    Number(f.area) || 0, Number(f.rooms) || 0, Number(f.baths) || 0, Number(f.floor) || 0,
+    f.district || &#x27;&#x27;, f.address || &#x27;&#x27;, Number(f.lat) || &#x27;&#x27;, Number(f.lng) || &#x27;&#x27;,
+    f.mapsUrl || &#x27;&#x27;, f.description || &#x27;&#x27;, (f.images || []).join(&#x27;\n&#x27;), f.phone || &#x27;&#x27;, f.whatsapp || &#x27;&#x27;,
+    f.status || &#x27;متاح&#x27;, f.featured ? &#x27;نعم&#x27; : &#x27;لا&#x27;, f.created || &#x27;&#x27;
+  ];
+
+  if (rowIdx &gt; -1) sh.getRange(rowIdx, 1, 1, row.length).setValues([row]);
+  else sh.appendRow(row);
+  return f;
+}
+
+function deleteFlat(id) {
+  var sh = sheetOf(SHEET_FLATS, FLAT_HEADERS);
+  var values = sh.getDataRange().getValues();
+  for (var i = 1; i &lt; values.length; i++) {
+    if (String(values[i][0]) === id) { sh.deleteRow(i + 1); return; }
+  }
+}
+
+/* =========================================================
+   رفع الصور على Drive
+   ========================================================= */
+function uploadPhoto(dataUrl, fileName) {
+  if (!dataUrl) throw new Error(&#x27;مفيش صورة&#x27;);
+  var m = dataUrl.match(/^data:(image\/[a-zA-Z+]+);base64,(.+)$/);
+  if (!m) throw new Error(&#x27;صيغة صورة غير مدعومة&#x27;);
+  var mime = m[1];
+  var bytes = Utilities.base64Decode(m[2]);
+  var ext = mime.split(&#x27;/&#x27;)[1].replace(&#x27;jpeg&#x27;, &#x27;jpg&#x27;);
+  var name = &#x27;aqar-&#x27; + new Date().getTime() + &#x27;-&#x27; + Math.random().toString(36).slice(2, 7) + &#x27;.&#x27; + ext;
+  var blob = Utilities.newBlob(bytes, mime, name);
+  var file = getOrCreateFolder().createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  // رابط مباشر بيشتغل في &lt;img&gt;
+  return &#x27;https://lh3.googleusercontent.com/d/&#x27; + file.getId() + &#x27;=w1400&#x27;;
+}
+
+/* =========================================================
+   بيانات تجريبية — بتتحط مرة واحدة بس لو الشيت فاضي
+   (شغّل seedDemo من محرر Apps Script بعد setup)
+   ========================================================= */
+var DEMO_FLATS = [
+ {
+  &quot;id&quot;: &quot;A-101&quot;,
+  &quot;title&quot;: &quot;شقة 165م استلام فوري — كمبوند في الشيخ زايد&quot;,
+  &quot;purpose&quot;: &quot;بيع&quot;,
+  &quot;type&quot;: &quot;شقة&quot;,
+  &quot;price&quot;: 4850000,
+  &quot;area&quot;: 165,
+  &quot;rooms&quot;: 3,
+  &quot;baths&quot;: 2,
+  &quot;floor&quot;: 3,
+  &quot;district&quot;: &quot;الشيخ زايد&quot;,
+  &quot;address&quot;: &quot;الحي الأول، الشيخ زايد، الجيزة&quot;,
+  &quot;lat&quot;: 30.012,
+  &quot;lng&quot;: 30.972,
+  &quot;mapsUrl&quot;: &quot;https://www.google.com/maps/search/?api=1&amp;query=30.0120,30.9720&quot;,
+  &quot;description&quot;: &quot;شقة 165 متر في كمبوند سكني هادي، تشطيب سوبر لوكس، مطبخ أمريكي، ريسيبشن 45 متر، 3 غرف نوم منهم ماستر بحمام خاص. الكمبوند فيه أمن 24 ساعة وجراج ومساحات خضرا. قريبة من مول وأكاديمية الشيخ زايد.&quot;,
+  &quot;images&quot;: [
+   &quot;https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=900&amp;q=70&amp;auto=format&quot;,
+   &quot;https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&amp;q=70&amp;auto=format&quot;,
+   &quot;https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900&amp;q=70&amp;auto=format&quot;
+  ],
+  &quot;status&quot;: &quot;متاح&quot;,
+  &quot;featured&quot;: true,
+  &quot;created&quot;: &quot;2026-12-01&quot;
+ },
+ {
+  &quot;id&quot;: &quot;A-102&quot;,
+  &quot;title&quot;: &quot;شقة 120م مفروشة للإيجار — المهندسين&quot;,
+  &quot;purpose&quot;: &quot;إيجار&quot;,
+  &quot;type&quot;: &quot;شقة&quot;,
+  &quot;price&quot;: 18000,
+  &quot;area&quot;: 120,
+  &quot;rooms&quot;: 2,
+  &quot;baths&quot;: 2,
+  &quot;floor&quot;: 5,
+  &quot;district&quot;: &quot;المهندسين&quot;,
+  &quot;address&quot;: &quot;شارع جامعة الدول العربية، المهندسين، الجيزة&quot;,
+  &quot;lat&quot;: 30.0561,
+  &quot;lng&quot;: 31.2,
+  &quot;mapsUrl&quot;: &quot;https://www.google.com/maps/search/?api=1&amp;query=30.0561,31.2000&quot;,
+  &quot;description&quot;: &quot;شقة مفروشة بالكامل للإيجار السنوي، 120 متر، 2 غرفة نوم، ريسيبشن كبير، مطبخ مجهز بالكامل، تكييفات. الدور الخامس بأسانسير، على بعد دقايق من مترو جامعة الدول العربية.&quot;,
+  &quot;images&quot;: [
+   &quot;https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=900&amp;q=70&amp;auto=format&quot;,
+   &quot;https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900&amp;q=70&amp;auto=format&quot;
+  ],
+  &quot;status&quot;: &quot;متاح&quot;,
+  &quot;featured&quot;: true,
+  &quot;created&quot;: &quot;2026-12-01&quot;
+ },
+ {
+  &quot;id&quot;: &quot;A-103&quot;,
+  &quot;title&quot;: &quot;فيلا 320م مستقلة — الحي المتميز، 6 أكتوبر&quot;,
+  &quot;purpose&quot;: &quot;بيع&quot;,
+  &quot;type&quot;: &quot;فيلا&quot;,
+  &quot;price&quot;: 12500000,
+  &quot;area&quot;: 320,
+  &quot;rooms&quot;: 5,
+  &quot;baths&quot;: 4,
+  &quot;floor&quot;: 0,
+  &quot;district&quot;: &quot;6 أكتوبر&quot;,
+  &quot;address&quot;: &quot;الحي المتميز، 6 أكتوبر، الجيزة&quot;,
+  &quot;lat&quot;: 29.9695,
+  &quot;lng&quot;: 30.9445,
+  &quot;mapsUrl&quot;: &quot;https://www.google.com/maps/search/?api=1&amp;query=29.9695,30.9445&quot;,
+  &quot;description&quot;: &quot;فيلا مستقلة على مساحة 320 متر مباني + حديقة 120 متر، 5 غرف نوم، 4 حمام، ريسيبشن 70 متر، مطبخ كبير، غرفة خدم. تشطيب حديث ومسبح صغير في الحديقة. موقع متميز وقريب من المدارس الدولية.&quot;,
+  &quot;images&quot;: [
+   &quot;https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?w=900&amp;q=70&amp;auto=format&quot;,
+   &quot;https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&amp;q=70&amp;auto=format&quot;,
+   &quot;https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&amp;q=70&amp;auto=format&quot;
+  ],
+  &quot;status&quot;: &quot;متاح&quot;,
+  &quot;featured&quot;: false,
+  &quot;created&quot;: &quot;2026-12-01&quot;
+ },
+ {
+  &quot;id&quot;: &quot;A-104&quot;,
+  &quot;title&quot;: &quot;شقة 140م بحري — حدائق أكتوبر&quot;,
+  &quot;purpose&quot;: &quot;بيع&quot;,
+  &quot;type&quot;: &quot;شقة&quot;,
+  &quot;price&quot;: 3200000,
+  &quot;area&quot;: 140,
+  &quot;rooms&quot;: 3,
+  &quot;baths&quot;: 2,
+  &quot;floor&quot;: 2,
+  &quot;district&quot;: &quot;حدائق أكتوبر&quot;,
+  &quot;address&quot;: &quot;الحي الثاني، حدائق أكتوبر، الجيزة&quot;,
+  &quot;lat&quot;: 29.934,
+  &quot;lng&quot;: 30.913,
+  &quot;mapsUrl&quot;: &quot;&quot;,
+  &quot;description&quot;: &quot;شقة 140 متر بحري قبلي، 3 غرف نوم، 2 حمام، مطبخ، ريسيبشن 40 متر. نصف تشطيب، العمارة جديدة وفيها أسانسير. قريبة من محور الضبعة ومنطقة الخدمات.&quot;,
+  &quot;images&quot;: [
+   &quot;https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&amp;q=70&amp;auto=format&quot;,
+   &quot;https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900&amp;q=70&amp;auto=format&quot;
+  ],
+  &quot;status&quot;: &quot;متاح&quot;,
+  &quot;featured&quot;: false,
+  &quot;created&quot;: &quot;2026-12-01&quot;
+ },
+ {
+  &quot;id&quot;: &quot;A-105&quot;,
+  &quot;title&quot;: &quot;مكتب إداري 90م للإيجار — مول العرب&quot;,
+  &quot;purpose&quot;: &quot;إيجار&quot;,
+  &quot;type&quot;: &quot;مكتب&quot;,
+  &quot;price&quot;: 25000,
+  &quot;area&quot;: 90,
+  &quot;rooms&quot;: 2,
+  &quot;baths&quot;: 1,
+  &quot;floor&quot;: 4,
+  &quot;district&quot;: &quot;6 أكتوبر&quot;,
+  &quot;address&quot;: &quot;مول العرب، محور 26 يوليو، 6 أكتوبر&quot;,
+  &quot;lat&quot;: 29.975,
+  &quot;lng&quot;: 30.945,
+  &quot;mapsUrl&quot;: &quot;&quot;,
+  &quot;description&quot;: &quot;مكتب إداري 90 متر متشطب في برج إداري على محور 26 يوليو، استقبال + 2 مكتب + حمام + مطبخ صغير، تكييف مركزي، جراج خاص، أمن وكاميرات. مناسب لشركات وستارت أبس.&quot;,
+  &quot;images&quot;: [
+   &quot;https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&amp;q=70&amp;auto=format&quot;
+  ],
+  &quot;status&quot;: &quot;متاح&quot;,
+  &quot;featured&quot;: false,
+  &quot;created&quot;: &quot;2026-12-01&quot;
+ },
+ {
+  &quot;id&quot;: &quot;A-106&quot;,
+  &quot;title&quot;: &quot;شقة 200م بانوراما — الحي الأول، 6 أكتوبر&quot;,
+  &quot;purpose&quot;: &quot;بيع&quot;,
+  &quot;type&quot;: &quot;شقة&quot;,
+  &quot;price&quot;: 5600000,
+  &quot;area&quot;: 200,
+  &quot;rooms&quot;: 4,
+  &quot;baths&quot;: 3,
+  &quot;floor&quot;: 6,
+  &quot;district&quot;: &quot;6 أكتوبر&quot;,
+  &quot;address&quot;: &quot;الحي الأول، 6 أكتوبر، الجيزة&quot;,
+  &quot;lat&quot;: 29.96,
+  &quot;lng&quot;: 30.94,
+  &quot;mapsUrl&quot;: &quot;&quot;,
+  &quot;description&quot;: &quot;شقة 200 متر فيو مفتوح، 4 غرف نوم، 3 حمام، ريسيبشن 55 متر، مطبخ أمريكي، تشطيب لوكس. الدور السادس بأسانسير، العمارة بحالة ممتازة وقريبة من جامعة النيل.&quot;,
+  &quot;images&quot;: [
+   &quot;https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=900&amp;q=70&amp;auto=format&quot;,
+   &quot;https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&amp;q=70&amp;auto=format&quot;
+  ],
+  &quot;status&quot;: &quot;متاح&quot;,
+  &quot;featured&quot;: false,
+  &quot;created&quot;: &quot;2026-12-01&quot;
+ }
+];
+
+function seedDemo() {
+  var sh = sheetOf(SHEET_FLATS, FLAT_HEADERS);
+  if (sh.getLastRow() &gt; 1) throw new Error(&#x27;شيت العقارات فيه بيانات بالفعل — مسحتش حاجة&#x27;);
+  DEMO_FLATS.forEach(function (f) {
+    sh.appendRow([
+      f.id, f.title, f.purpose, f.type, f.price, f.area, f.rooms, f.baths, f.floor,
+      f.district, f.address, f.lat, f.lng, f.mapsUrl, f.description,
+      (f.images || []).join(&#x27;\\n&#x27;), &#x27;&#x27;, &#x27;&#x27;, f.status, f.featured ? &#x27;نعم&#x27; : &#x27;لا&#x27;, f.created
+    ]);
+  });
+  return &#x27;تمت إضافة &#x27; + DEMO_FLATS.length + &#x27; وحدة&#x27;;
+}
+</textarea>
+  </section>
+</main>
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn');
+  var label = document.getElementById('copyLabel');
+  var box = document.getElementById('codeBox');
+  var timer = null;
+
+  function flash(ok) {
+    label.textContent = ok ? 'اتنسخ ✓' : 'مقدرتش أنسخ — اختار الكل وانسخ';
+    btn.classList.toggle('done', !!ok);
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      label.textContent = 'انسخ الكود';
+      btn.classList.remove('done');
+    }, 2600);
+  }
+
+  function legacyCopy() {
+    try {
+      box.removeAttribute('readonly');
+      box.focus();
+      box.select();
+      box.setSelectionRange(0, box.value.length);
+      var ok = document.execCommand('copy');
+      box.setAttribute('readonly', 'readonly');
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  btn.addEventListener('click', function () {
+    var text = box.value;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(true); })
+        .catch(function () { flash(legacyCopy()); });
+    } else {
+      flash(legacyCopy());
+    }
+  });
+})();
+</script>
+</body>
+</html>
