@@ -275,6 +275,7 @@ p { margin: 0 0 1em; }
   background: var(--navy); color: #fff; letter-spacing: .2px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
 .badge.gold { background: linear-gradient(135deg, var(--gold), #b98f35); color: #1a1204; }
+.badge.cat { background: var(--navy); color: #fff; }
 .badge.ghost { background: rgba(255,255,255,.9); color: var(--navy); }
 .badge.status-محجوز { background: #b7791f; }
 .badge.status-تم-البيع { background: #8a3b3b; }
@@ -656,13 +657,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         </select>
       </div>
       <div class="field">
-        <label>النوع</label>
+        <label>الفئة</label>
         <select id="fType">
-          <option value="">كل الأنواع</option>
-          <option value="شقة">شقة</option>
-          <option value="فيلا">فيلا</option>
-          <option value="مكتب">مكتب</option>
-          <option value="محل">محل</option>
+          <option value="">كل الفئات</option>
         </select>
       </div>
       <div class="field">
@@ -713,6 +710,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <button class="chip" data-purpose="بيع">للبيع</button>
       <button class="chip" data-purpose="إيجار">للإيجار</button>
     </div>
+
+    <div class="chips reveal" id="catChips" aria-label="الفئات"></div>
 
     <div class="grid" id="flatsGrid" aria-live="polite"></div>
 
@@ -1762,6 +1761,7 @@ function waLink(flat) {
         <div class="card-media" data-open>
           <img src="${escapeHtml(img)}" alt="${escapeHtml(f.title)}" loading="lazy" onerror="this.src='${PLACEHOLDER}'">
           <div class="card-badges">
+            <span class="badge cat">${escapeHtml(f.type)}</span>
             <span class="badge gold">${escapeHtml(f.purpose)}</span>
             ${f.featured ? '<span class="badge">مميز</span>' : ''}
             ${statusBadge(f)}
@@ -1832,6 +1832,41 @@ function waLink(flat) {
     const districts = Array.from(new Set(ALL.map(f => f.district).filter(Boolean))).sort();
     sel.innerHTML = '<option value="">كل المناطق</option>' +
       districts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+  }
+
+  /* ---------------- الفئات ---------------- */
+  const CAT_ORDER = ['شقة', 'فيلا', 'دوبلكس', 'مكتب', 'محل', 'أرض'];
+
+  function categories() {
+    const used = Array.from(new Set(ALL.map(f => String(f.type || '').trim()).filter(Boolean)));
+    used.sort((a, b) => {
+      const ia = CAT_ORDER.indexOf(a), ib = CAT_ORDER.indexOf(b);
+      const va = ia < 0 ? 99 : ia, vb = ib < 0 ? 99 : ib;
+      return va - vb || a.localeCompare(b, 'ar');
+    });
+    return used;
+  }
+
+  function fillCategories() {
+    const cats = categories();
+    const sel = $('#fType');
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">كل الفئات</option>' +
+      cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    sel.value = cats.indexOf(cur) > -1 ? cur : '';
+
+    const box = $('#catChips');
+    if (!box) return;
+    box.innerHTML = '<button class="chip active" data-cat="">كل الفئات</button>' +
+      cats.map(c => `<button class="chip" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
+    box.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        box.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        $('#fType').value = chip.dataset.cat;
+        applyFilters();
+      });
+    });
   }
 
   /* ---------------- الخريطة ---------------- */
@@ -2104,6 +2139,9 @@ function waLink(flat) {
         if (sel === '#fPurpose') {
           $$('#purposeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.purpose === $(sel).value));
         }
+        if (sel === '#fType') {
+          $$('#catChips .chip').forEach(c => c.classList.toggle('active', c.dataset.cat === $(sel).value));
+        }
         applyFilters();
       });
     });
@@ -2163,6 +2201,7 @@ function waLink(flat) {
     $('#dataSource').textContent = labels[source] || '';
 
     fillDistricts();
+    fillCategories();
     applyFilters();
     initMap();
 
@@ -2178,6 +2217,7 @@ function waLink(flat) {
           const r = await Data.loadFlats();
           ALL = r.flats;
           fillDistricts();
+          fillCategories();
           applyFilters();
         } catch (e) {}
       }, 180000);
