@@ -679,7 +679,7 @@ window.CONFIG = {
 
   // رابط الـ Apps Script Web App (بيكتب منه الأدمن ونموذج العملاء)
   // مثال: https://script.google.com/macros/s/AKfy..../exec
-  apiUrl: '',
+  apiUrl: 'https://script.google.com/macros/s/AKfycbybPpi_UyO-iFz__6oH24el85VoN2VgBlDIagHW1Uan9ajpHenCg9UbbgpEc4taSfYAYg/exec',
 
   // ملاحظة: كلمة سر الإدارة مش موجودة هنا. بتتحدد أول مرة من صفحة admin.html
   // وبتتحفظ كـ hash (في Apps Script لو الـ apiUrl متوصل، أو على المتصفح في وضع التجربة).
@@ -1372,12 +1372,13 @@ const Data = (function () {
   function setStatusDots() {
     const hasSheet = Data.hasSheet();
     const hasApi = Data.isLive();
-    $('#dotSheet').classList.toggle('on', hasSheet);
-    $('#sheetState').textContent = hasSheet ? 'متصل' : 'مش متوصل';
+    const reads = hasSheet || hasApi;      // الاتنين بيقروا من نفس الشيت
+    $('#dotSheet').classList.toggle('on', reads);
+    $('#sheetState').textContent = reads ? 'متوصل' : 'مش متوصل';
     $('#dotApi').classList.toggle('on', hasApi);
-    $('#apiState').textContent = hasApi ? 'متصل' : 'مش متوصل';
+    $('#apiState').textContent = hasApi ? 'متوصل' : 'مش متوصل';
     $('#dotLeads').classList.toggle('on', hasApi);
-    $('#leadsState').textContent = hasApi ? 'بيتحفظ في شيت العملاء' : 'بيتحفظ على الجهاز فقط';
+    $('#leadsState').textContent = hasApi ? 'متوصل — العملاء بيتحفظوا في شيت العملاء' : 'مش متوصل — بيتحفظ على الجهاز فقط';
     const pwLine = $('#pwStateLine');
     if (pwLine) {
       pwLine.textContent = hasApi
