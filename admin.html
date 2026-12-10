@@ -73,7 +73,7 @@ code { background: #eef1f4; padding: .1rem .35rem; border-radius: 5px; font-size
 
 /* ---------- Login ---------- */
 .login-wrap {
-  min-height: 100svh; display: grid; place-items: center; padding: 1.2rem;
+  min-height: 100vh; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 1.2rem;
   background: radial-gradient(120% 100% at 50% 0%, #1d3a56 0%, #0d1b2a 55%, #081420 100%);
 }
 .login-card {
@@ -101,7 +101,7 @@ code { background: #eef1f4; padding: .1rem .35rem; border-radius: 5px; font-size
 .login-back { display: inline-block; margin-top: 1rem; font-size: .82rem; color: var(--muted); }
 
 /* ---------- App shell ---------- */
-.app { min-height: 100svh; padding-bottom: 2rem; }
+.app { min-height: 100vh; min-height: 100vh; min-height: 100svh; padding-bottom: 2rem; }
 .topbar {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: .8rem 1rem; background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 60;
@@ -306,6 +306,10 @@ code { background: #eef1f4; padding: .1rem .35rem; border-radius: 5px; font-size
   font-family: inherit; font-size: .9rem; width: 100%;
 }
 .pw-change input:focus { outline: none; border-color: var(--navy); }
+
+/* iOS Safari: stop zoom-on-focus and text inflation */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 900px) { input, select, textarea { font-size: 16px !important; } }
 
 </style>
 </head>
