@@ -443,6 +443,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <form id="flatForm" class="form-grid">
         <input type="hidden" id="fId" />
 
+        <div class="fg">
+          <label for="fCode">كود الوحدة <span>*</span></label>
+          <input id="fCode" list="codeList" required placeholder="A-111" autocomplete="off" />
+          <datalist id="codeList"></datalist>
+          <p class="hint">الكود ده اللي بيظهر للعميل في الكارت وعلى واتساب. ابدأ الكتابة وهيطلعلك أول كود فاضي — أو اكتب كود من عندك، بس لازم يكون مختلف عن أي وحدة تانية.</p>
+        </div>
+
         <div class="fg full">
           <label for="fTitle">عنوان الوحدة <span>*</span></label>
           <input id="fTitle" required placeholder="مثال: شقة 165م استلام فوري — الشيخ زايد" />
@@ -1396,6 +1403,8 @@ const Data = (function () {
     renderList();
     fillDistrictList();
     fillCategoryList();
+    fillCodeList();
+    if (!editingId) $('#fCode').value = nextCode();
     await loadLeads();
   }
 
@@ -1488,11 +1497,55 @@ const Data = (function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function normalizeCode(v) {
+    let c = String(v || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (/^\d+$/.test(c)) c = 'A-' + c;
+    return c;
+  }
+
+  function nextCodes(count) {
+    const used = new Set(FLATS.map(f => String(f.id || '').trim().toUpperCase()));
+    let max = 100;
+    used.forEach(id => {
+      const m = /^A-(\d+)$/.exec(id);
+      if (m) max = Math.max(max, parseInt(m[1], 10));
+    });
+    const out = [];
+    let n = max + 1;
+    while (out.length < (count || 5) && n < max + 200) {
+      const code = 'A-' + n;
+      if (!used.has(code)) out.push(code);
+      n++;
+    }
+    return out;
+  }
+
+  function fillCodeList() {
+    const dl = $('#codeList');
+    if (!dl) return;
+    dl.innerHTML = nextCodes(5).map(c => `<option value="${c}"></option>`).join('');
+  }
+
+  function nextCode() {
+    const used = new Set(FLATS.map(f => String(f.id || '').trim().toUpperCase()));
+    let max = 100;
+    used.forEach(id => {
+      const m = /^A-(\d+)$/.exec(id);
+      if (m) max = Math.max(max, parseInt(m[1], 10));
+    });
+    let n = max + 1, code = 'A-' + n;
+    while (used.has(code)) { n++; code = 'A-' + n; }
+    return code;
+  }
+
   function resetForm() {
     editingId = null;
     images = [];
     $('#flatForm').reset();
     $('#fId').value = '';
+    $('#fCode').value = nextCode();
+    $('#fCode').readOnly = false;
+    fillCodeList();
     $('#formTitle').textContent = 'إضافة وحدة جديدة';
     $('#cancelEdit').hidden = true;
     $('#saveBtn').textContent = 'حفظ الوحدة';
@@ -1507,6 +1560,8 @@ const Data = (function () {
     editingId = f.id;
     images = f.images.slice();
     $('#fId').value = f.id;
+    $('#fCode').value = f.id;
+    $('#fCode').readOnly = true;
     $('#fTitle').value = f.title;
     $('#fPurpose').value = f.purpose;
     $('#fType').value = f.type;
@@ -1566,7 +1621,7 @@ const Data = (function () {
 
   function collectFlat() {
     const flat = {
-      id: editingId || 'A-' + Date.now().toString(36).toUpperCase(),
+      id: editingId || normalizeCode($('#fCode').value),
       title: $('#fTitle').value.trim(),
       purpose: $('#fPurpose').value,
       type: ($('#fType').value || '').trim() || 'شقة',
@@ -1598,6 +1653,32 @@ const Data = (function () {
     if (mapsRaw && !flat.mapsUrl) {
       toast('اللينك ده مش لينك خرائط جوجل. افتح المكان على الخريطة، دوس «مشاركة» ← «نسخ اللينك»، والصق اللينك هنا.', 'err');
       return;
+    }
+    if (!editingId) {
+      const code = normalizeCode($('#fCode').value);
+      if (!code) { toast('اكتب كود الوحدة الأول (زي A-111)', 'err'); $('#fCode').focus(); return; }
+      if (!/^[A-Z0-9\-_]{2,24}$/.test(code)) {
+        toast('الكود يقبل حروف إنجليزي وأرقام وشرطة بس (زي A-111)', 'err');
+        $('#fCode').focus();
+        return;
+      }
+      const dupLocal = FLATS.find(f => String(f.id).trim().toUpperCase() === code);
+      if (dupLocal) {
+        toast('الكود ' + code + ' مستخدم قبل كده في وحدة تانية — اختار كود مختلف.', 'err');
+        $('#fCode').focus();
+        return;
+      }
+      try {
+        const fresh = await Data.loadFlats({ preferApi: true, token });
+        const dupFresh = (fresh.flats || []).find(f => String(f.id).trim().toUpperCase() === code);
+        if (dupFresh) {
+          toast('الكود ' + code + ' اتسجل دلوقتي في الشيت — اختار كود مختلف.', 'err');
+          $('#fCode').focus();
+          return;
+        }
+      } catch (ex) { /* لو الشيت مش متاح، نكمل بالتحقق المحلي */ }
+      flat.id = code;
+      $('#fId').value = code;
     }
     if (flat.title.length < 4) { toast('اكتب عنوان واضح للوحدة', 'err'); return; }
     if (!flat.price) { toast('اكتب سعر الوحدة', 'err'); return; }
@@ -1837,4 +1918,4 @@ const Data = (function () {
 
 </script>
 </body>
-</html>
+   </html>
