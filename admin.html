@@ -4,6 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0d1b2a" />
+<meta http-equiv="Cache-Control" content="no-store, max-age=0" />
+<meta http-equiv="Pragma" content="no-cache" />
 <meta name="robots" content="noindex, nofollow" />
 <title>لوحة الإدارة — شاري عقار</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -461,23 +463,23 @@ code { background: #eef1f4; padding: .1rem .35rem; border-radius: 5px; font-size
         </div>
         <div class="fg">
           <label for="fPrice">السعر (ج.م) <span>*</span></label>
-          <input id="fPrice" type="number" min="0" step="1000" required placeholder="4850000" />
+          <input id="fPrice" type="number" min="0" step="any" inputmode="numeric" required placeholder="4850000" />
         </div>
         <div class="fg">
           <label for="fArea">المساحة (م²)</label>
-          <input id="fArea" type="number" min="0" placeholder="165" />
+          <input id="fArea" type="number" min="0" step="any" inputmode="numeric" placeholder="165" />
         </div>
         <div class="fg">
           <label for="fRooms">غرف نوم</label>
-          <input id="fRooms" type="number" min="0" placeholder="3" />
+          <input id="fRooms" type="number" min="0" step="any" inputmode="numeric" placeholder="3" />
         </div>
         <div class="fg">
           <label for="fBaths">حمامات</label>
-          <input id="fBaths" type="number" min="0" placeholder="2" />
+          <input id="fBaths" type="number" min="0" step="any" inputmode="numeric" placeholder="2" />
         </div>
         <div class="fg">
           <label for="fFloor">الدور</label>
-          <input id="fFloor" type="number" min="0" placeholder="3" />
+          <input id="fFloor" type="number" min="0" step="any" inputmode="numeric" placeholder="3" />
         </div>
         <div class="fg">
           <label for="fDistrict">المنطقة</label>
