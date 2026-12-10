@@ -139,7 +139,7 @@ p { margin: 0 0 1em; }
 .nav a:hover, .nav a.active { color: #fff; background: rgba(255,255,255,.1); }
 
 .header-actions { display: flex; align-items: center; gap: .6rem; margin-inline-start: auto; }
-.header-cta span { display: none; }
+.header-cta span { display: inline; }
 .burger { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); display: grid; place-content: center; gap: 5px; }
 .burger span { display: block; width: 20px; height: 2px; background: #fff; border-radius: 2px; transition: transform .25s, opacity .2s; }
 .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -502,7 +502,7 @@ body.hide-fab .wa-float { opacity: 0; transform: translateY(14px) scale(.85); po
 
 /* ---------------- Toast ---------------- */
 .toast {
-  position: fixed; bottom: 5.5rem; inset-inline: 0; margin-inline: auto; width: fit-content; max-width: 90vw;
+  position: fixed; top: calc(var(--header-h) + .6rem); inset-inline: 0; margin-inline: auto; width: fit-content; max-width: 90vw;
   background: var(--navy); color: #fff; padding: .7rem 1.2rem; border-radius: 999px; font-size: .88rem;
   opacity: 0; transform: translateY(14px); transition: opacity .3s, transform .3s; pointer-events: none; z-index: 1500;
   box-shadow: var(--shadow-lg); text-align: center;
@@ -679,6 +679,7 @@ code { background: #eef1f4; padding: .1rem .35rem; border-radius: 5px; font-size
 .banner {
   background: #fff6e0; color: #7a5a10; border-bottom: 1px solid #f0e0b8;
   padding: .65rem 1rem; font-size: .82rem; text-align: center;
+  position: sticky; top: calc(66px + env(safe-area-inset-top)); z-index: 55;
 }
 
 .tabs {
@@ -2344,4 +2345,4 @@ const Data = (function () {
 
 </script>
 </body>
-                                                                                  </html>
+                  </html>
