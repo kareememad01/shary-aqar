@@ -456,14 +456,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
           </select>
         </div>
         <div class="fg">
-          <label for="fType">النوع</label>
-          <select id="fType">
-            <option value="شقة">شقة</option>
-            <option value="فيلا">فيلا</option>
-            <option value="مكتب">مكتب</option>
-            <option value="محل">محل</option>
-            <option value="أرض">أرض</option>
-          </select>
+          <label for="fType">الفئة <span>*</span></label>
+          <input id="fType" list="catList" required placeholder="شقة، فيلا، محل…" autocomplete="off" />
+          <datalist id="catList"></datalist>
+          <p class="hint">اختار فئة من القائمة، أو اكتب فئة جديدة (زي «دوبلكس» أو «شاليه») — هتتحفظ مع الوحدة وتظهر في الفلتر على الموقع.</p>
         </div>
         <div class="fg">
           <label for="fPrice">السعر (ج.م) <span>*</span></label>
@@ -1399,6 +1395,7 @@ const Data = (function () {
     FLATS = flats;
     renderList();
     fillDistrictList();
+    fillCategoryList();
     await loadLeads();
   }
 
@@ -1460,6 +1457,18 @@ const Data = (function () {
 
     $$('[data-edit]').forEach(b => b.onclick = () => startEdit(b.dataset.edit));
     $$('[data-del]').forEach(b => b.onclick = () => removeFlat(b.dataset.del));
+  }
+
+  function fillCategoryList() {
+    const CAT_ORDER = ['شقة', 'فيلا', 'دوبلكس', 'مكتب', 'محل', 'أرض'];
+    const used = Array.from(new Set(FLATS.map(f => String(f.type || '').trim()).filter(Boolean)));
+    used.sort((a, b) => {
+      const ia = CAT_ORDER.indexOf(a), ib = CAT_ORDER.indexOf(b);
+      const va = ia < 0 ? 99 : ia, vb = ib < 0 ? 99 : ib;
+      return va - vb || a.localeCompare(b, 'ar');
+    });
+    const dl = $('#catList');
+    if (dl) dl.innerHTML = used.map(c => `<option value="${escapeHtml(c)}"></option>`).join('');
   }
 
   function fillDistrictList() {
@@ -1560,7 +1569,7 @@ const Data = (function () {
       id: editingId || 'A-' + Date.now().toString(36).toUpperCase(),
       title: $('#fTitle').value.trim(),
       purpose: $('#fPurpose').value,
-      type: $('#fType').value,
+      type: ($('#fType').value || '').trim() || 'شقة',
       price: Number($('#fPrice').value || 0),
       area: Number($('#fArea').value || 0),
       rooms: Number($('#fRooms').value || 0),
